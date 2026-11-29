@@ -73,7 +73,8 @@ class _EventPanel extends ConsumerWidget {
               ),
               const SizedBox(height: 2),
               Text(o.map.name, style: const TextStyle(fontSize: 14)),
-              if (point != null) ...[
+              // a phone keeps the panel short, so that the list is not pushed off the screen by a picture
+              if (point != null && SiteScope.of(context)) ...[
                 const SizedBox(height: 12),
                 MiniMap(x: point.$1, y: point.$2),
               ],

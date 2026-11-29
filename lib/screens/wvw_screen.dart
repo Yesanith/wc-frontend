@@ -135,6 +135,8 @@ class _MatchupTab extends ConsumerWidget {
                               ],
                             ),
                           ),
+                          // the worlds of a team may run long: the score keeps its distance from them
+                          const SizedBox(width: 12),
                           Column(
                             crossAxisAlignment: CrossAxisAlignment.end,
                             children: [
