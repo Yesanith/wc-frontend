@@ -32,7 +32,7 @@ SUPABASE_SCRIPT = (
 )
 UI_KEYS = ["nav_home", "nav_faq", "nav_privacy", "nav_terms", "nav_delete", "nav_contact", "language", "note", "nav_features", "nav_app",
            "skip", "footer_product", "footer_legal", "footer_project", "nav_source", "nav_releases", "toc"]
-INDEX_KEYS = ["tagline", "intro", "download", "browser_h", "browser_p", "open_button", "iphone", "limits", "fan", "eyebrow", "hero_h",
+INDEX_KEYS = ["tagline", "intro", "download", "browser_h", "browser_p", "open_button", "iphone", "limits", "fan", "eyebrow", "hero_h", "shot_alt", "events_eyebrow", "events_h", "events_p",
               "features_h", "features_p", "platforms_h", "android_h", "android_p", "discord_h", "discord_p", "discord_link",
               "privacy_h", "privacy_p", "privacy_link", "cta_h", "cta_p"]
 FAQ_KEYS = ["title", "lead", "more", "more_btn"]
@@ -296,12 +296,24 @@ def software_ld(lang, contents):
 def render_index(lang, contents):
     c = contents[lang]["index"]
     chips = "".join("<li>%s</li>" % t for t in c["chips"])
-    body = """<section class="hero"><div class="hero-in">
-  <p class="eyebrow">%(eyebrow)s</p>
-  <h1>%(hero_h)s</h1>
-  <p class="lead">%(intro)s</p>
-  <div class="cta"><a class="button" href="{ROOT}app/">%(open_button)s</a><a class="button ghost" href="%(releases)s">%(download)s</a></div>
-  <ul class="chips">%(chips)s</ul>
+    body = """<section class="hero"><div class="hero-in split">
+  <div class="hero-text">
+    <p class="eyebrow">%(eyebrow)s</p>
+    <h1>%(hero_h)s</h1>
+    <p class="lead">%(intro)s</p>
+    <div class="cta"><a class="button" href="{ROOT}app/">%(open_button)s</a><a class="button ghost" href="%(releases)s">%(download)s</a></div>
+    <ul class="chips">%(chips)s</ul>
+  </div>
+  <figure class="hero-shot">
+    <img class="shot-app" src="{ROOT}hero-app.jpg" width="1600" height="1000" alt="%(shot_alt)s" fetchpriority="high">
+    <img class="shot-phone" src="{ROOT}hero-phone.jpg" width="780" height="1600" alt="" loading="eager">
+  </figure>
+</div></section>
+
+<section class="events" aria-labelledby="events-h"><div class="events-in">
+  <p class="events-eyebrow">%(events_eyebrow)s</p>
+  <h2 id="events-h">%(events_h)s</h2>
+  <p>%(events_p)s</p>
 </div></section>
 
 <section class="section" id="features" aria-labelledby="features-h">

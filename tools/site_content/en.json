@@ -34,6 +34,10 @@
   "fan": "Wondrous Compass is a fan project and is not affiliated with or endorsed by ArenaNet or NCSOFT. Guild Wars 2 and all associated logos and designs are trademarks or registered trademarks of NCSOFT Corporation.",
   "eyebrow": "Unofficial Guild Wars 2 companion",
   "hero_h": "What's happening <em>in Tyria</em>?",
+  "shot_alt": "The home page of Wondrous Compass in a browser and on a phone, with the reset timers and the next world events.",
+  "events_eyebrow": "Guild and public events",
+  "events_h": "Plan it outside the game",
+  "events_p": "Guild events with sign ups, roles and waiting lists, public events for any kind of play, and a Discord bot that keeps your server in step. See them, join them and manage them from the browser or your phone.",
   "chips": [
    "Free",
    "No ads",
