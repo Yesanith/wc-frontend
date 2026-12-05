@@ -182,6 +182,33 @@ a.button.small { padding: 9px 16px; font-size: 14.5px; border-radius: 10px; whit
 .toc li { margin: 4px 0; break-inside: avoid; font-size: 15px; }
 .toc a { text-decoration: none; }
 .toc a:hover { text-decoration: underline; }
+
+/* a long page: its contents beside the text on a wide screen, following the reader */
+.page.wide { max-width: 1040px; }
+.doc { display: block; }
+.doc-body { min-width: 0; max-width: var(--read); }
+@media (min-width: 960px) {
+  .doc { display: grid; grid-template-columns: 230px minmax(0, 1fr); gap: 44px; align-items: start; }
+  .doc .toc { position: sticky; top: 20px; margin: 8px 0 0; padding: 4px 0 4px 16px; background: none; border: 0; border-left: 2px solid var(--line); border-radius: 0; }
+  .doc .toc ol { columns: 1; padding-left: 0; list-style: none; }
+  .doc .toc li { margin: 2px 0; font-size: 14.5px; }
+  .doc .toc a { display: block; padding: 5px 0; color: var(--soft); }
+  .doc-body > h2:first-child { margin-top: 8px; }
+}
+
+/* the short of the privacy policy, on a dark card in both themes */
+.short { margin: 24px 0 8px; padding: 24px 26px 18px; border-radius: 16px; background: #241b12; color: #f4ecda; }
+.short .short-h { margin: 0 0 14px; font-size: 12px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: #e8c56a; }
+.short-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 18px; }
+.short h3 { margin: 0 0 4px; font-size: 16px; line-height: 1.3; color: #f4ecda; }
+.short-cards p { margin: 0; font-size: 14.5px; line-height: 1.5; color: #d8c9a8; }
+.short > p { margin: 16px 0 0; font-size: 14.5px; }
+.short a { color: #e8c56a; font-weight: 700; }
+
+/* the deletion of an account: two steps, the last of them red */
+.step { display: inline-grid; place-items: center; width: 28px; height: 28px; margin-right: 10px; border-radius: 50%; background: var(--gold); color: var(--on-gold); font-size: 15px; font-weight: 800; vertical-align: 2px; }
+.danger-card { border-color: var(--red); }
+.danger-card .step { background: var(--red); color: var(--on-red); }
 .card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px; margin: 20px 0; }
 .card h2 { margin-top: 0; }
 label { display: flex; gap: 10px; align-items: flex-start; color: var(--soft); margin: 14px 0; }
@@ -198,6 +225,19 @@ details[open] summary { color: var(--gold); }
 details[open] summary::after { content: "–"; }
 details p { margin: 0 0 16px; }
 .more-help { margin-top: 36px; text-align: center; }
+
+/* the questions: a search and the parts of them, which only a page with its script shows */
+.faq-tools { display: flex; flex-direction: column; gap: 14px; margin: 0 0 18px; }
+.faq-search { display: flex; align-items: center; gap: 10px; max-width: 560px; height: 50px; padding: 0 16px; background: var(--surface); border: 1.5px solid var(--line-2); border-radius: 999px; color: var(--muted); }
+.faq-search:focus-within { border-color: var(--gold); box-shadow: 0 0 0 3px rgba(var(--accent-rgb), .18); }
+.faq-search svg { width: 20px; height: 20px; flex-shrink: 0; }
+.faq-search input { flex: 1; min-width: 0; border: 0; background: transparent; font: inherit; font-size: 16px; color: var(--text); outline: none; }
+.chips-row { display: flex; gap: 8px; flex-wrap: wrap; }
+.chip { font: inherit; font-size: 14px; font-weight: 600; padding: 8px 15px; border-radius: 999px; border: 1px solid var(--line-2); background: transparent; color: var(--soft); cursor: pointer; }
+.chip span { margin-left: 4px; color: var(--muted); font-weight: 700; }
+.chip:hover { border-color: var(--gold); }
+.chip[aria-pressed="true"] { background: var(--gold); border-color: var(--gold); color: var(--on-gold); }
+.chip[aria-pressed="true"] span { color: inherit; opacity: .85; }
 .more-help p { margin: 0 0 14px; }
 
 /* ---------------------------------------------------------------- the bottom of every page */
@@ -215,6 +255,10 @@ details p { margin: 0 0 16px; }
 .lost { text-align: center; padding: 120px 20px 40px; }
 .lost h1 { font-size: clamp(64px, 14vw, 120px); line-height: 1; margin: 0; color: var(--gold); letter-spacing: -.04em; }
 .lost p { margin: 12px 0 26px; font-size: 18px; }
+.lost-compass { color: var(--gold); margin: 0 auto 8px; }
+.lost .lost-code { margin: 0; font-size: 13px; font-weight: 800; letter-spacing: .16em; color: var(--gold); }
+.lost h1 { font-size: clamp(32px, 6vw, 52px); letter-spacing: -.015em; margin: 8px 0 0; }
+.lost p.lost-links { margin: 22px 0 0; font-size: 15px; }
 
 /* ---------------------------------------------------------------- small screens */
 @media (max-width: 900px) {

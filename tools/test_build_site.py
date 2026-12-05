@@ -290,7 +290,7 @@ class FrameTest(unittest.TestCase):
         for lang in site.LANGS:
             html = self.pages[site.page_file(lang, "faq")]
             items = site.load(lang)["faq"]["items"]
-            ids = re.findall(r'<details id="(q\d+)">', html)
+            ids = re.findall(r'<details id="(q\d+)"', html)
             self.assertEqual(ids, ["q%d" % i for i in range(1, len(items) + 1)], lang)
             data = json.loads(re.search(r'<script type="application/ld\+json">(.*?)</script>', html, re.S).group(1))
             self.assertEqual(data["@type"], "FAQPage")

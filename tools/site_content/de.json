@@ -106,7 +106,10 @@
   "app_note": "Du kannst dein Konto auch in der App löschen: Einstellungen, dann Konto löschen.",
   "deleting": "Wird gelöscht …",
   "failed": "Das hat nicht geklappt. Bitte versuche es erneut oder eröffne ein Issue auf GitHub.",
-  "fallback_name": "dein Konto"
+  "fallback_name": "dein Konto",
+  "step1_h": "Melde dich an, um zu bestätigen, dass du es bist",
+  "step2_h": "Konto löschen",
+  "signin_note": "Wird nur genutzt, um zu wissen, welches Konto gelöscht wird. Auf Discord wird nichts gepostet."
  },
  "faq": {
   "title": "Häufig gestellte Fragen",
@@ -178,7 +181,15 @@
   ],
   "lead": "Kurze Antworten auf die Fragen, die wir am häufigsten hören.",
   "more": "Deine Frage ist nicht dabei?",
-  "more_btn": "Auf GitHub fragen"
+  "more_btn": "Auf GitHub fragen",
+  "search": "Fragen durchsuchen",
+  "none": "Keine Frage passt. Versuche andere Wörter oder frag auf GitHub.",
+  "cat_all": "Alle",
+  "cat_app": "Die App",
+  "cat_key": "Schlüssel und Konto",
+  "cat_guilds": "Gilden",
+  "cat_bot": "Discord-Bot",
+  "cat_other": "Sonstiges"
  },
  "privacy": {
   "title": "Datenschutzerklärung",
@@ -255,6 +266,25 @@
    "Wondrous Compass richtet sich nicht an Kinder unter 13 Jahren.",
    "Kontakt",
    "Fragen oder Anliegen: <a href='https://github.com/Yesanith/wc-frontend/issues'>eröffne ein Issue auf GitHub</a>. Änderungen dieser Erklärung werden mit neuem Datum auf dieser Seite veröffentlicht."
+  ],
+  "short_h": "Kurz gesagt",
+  "short": [
+   [
+    "Keine Werbung, kein Tracking",
+    "Nichts von dem, was du tust, wird verkauft oder gemessen."
+   ],
+   [
+    "Dein Schlüssel bleibt deiner",
+    "Auf deinem Gerät, nur an die Guild-Wars-2-Server gesendet, es sei denn, du speicherst ihn verschlüsselt in deinem Konto."
+   ],
+   [
+    "Das Konto ist optional",
+    "Gildenevents, Gildeninfos und der Discord-Bot brauchen es. Der Rest der App nicht."
+   ],
+   [
+    "Jederzeit löschen",
+    "Ein Knopf, und dein Konto ist endgültig weg."
+   ]
   ]
  },
  "terms": {

@@ -106,7 +106,10 @@
   "app_note": "你也可以在应用中删除账号：设置，然后选择“删除账号”。",
   "deleting": "正在删除…",
   "failed": "操作没有成功，请重试，或在 GitHub 上提交 issue。",
-  "fallback_name": "你的账号"
+  "fallback_name": "你的账号",
+  "step1_h": "登录以确认是你本人",
+  "step2_h": "删除账号",
+  "signin_note": "仅用于确认要删除哪个账号，不会在 Discord 上发布任何内容。"
  },
  "faq": {
   "title": "常见问题",
@@ -178,7 +181,15 @@
   ],
   "lead": "对我们最常被问到的问题的简短回答。",
   "more": "没有找到你的问题？",
-  "more_btn": "在 GitHub 上提问"
+  "more_btn": "在 GitHub 上提问",
+  "search": "搜索问题",
+  "none": "没有匹配的问题。请换个关键词，或到 GitHub 提问。",
+  "cat_all": "全部",
+  "cat_app": "应用",
+  "cat_key": "密钥与账号",
+  "cat_guilds": "公会",
+  "cat_bot": "Discord 机器人",
+  "cat_other": "其他"
  },
  "privacy": {
   "title": "隐私政策",
@@ -255,6 +266,25 @@
    "Wondrous Compass 不面向 13 岁以下的儿童。",
    "联系",
    "问题或请求：<a href='https://github.com/Yesanith/wc-frontend/issues'>在 GitHub 上提交 issue</a>。本政策的变更会以新的日期发布在本页。"
+  ],
+  "short_h": "简而言之",
+  "short": [
+   [
+    "没有广告，没有追踪",
+    "你的任何行为都不会被出售或统计。"
+   ],
+   [
+    "密钥始终属于你",
+    "保存在你的设备上，只发送给 Guild Wars 2 服务器，除非你选择加密保存在账号中。"
+   ],
+   [
+    "账号是可选的",
+    "公会活动、公会信息和 Discord 机器人需要账号，应用的其他部分不需要。"
+   ],
+   [
+    "随时删除",
+    "点一下按钮，账号即被永久删除。"
+   ]
   ]
  },
  "terms": {

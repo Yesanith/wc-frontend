@@ -106,7 +106,10 @@
   "app_note": "You can also delete your account in the app: Settings, then Delete account.",
   "deleting": "Deleting…",
   "failed": "That did not work, please try again or open an issue on GitHub.",
-  "fallback_name": "your account"
+  "fallback_name": "your account",
+  "step1_h": "Sign in to confirm it is you",
+  "step2_h": "Delete the account",
+  "signin_note": "Only used to know whose account to delete. Nothing is posted to Discord."
  },
  "faq": {
   "title": "Frequently asked questions",
@@ -178,7 +181,15 @@
   ],
   "lead": "Short answers to the questions we hear most.",
   "more": "Is your question not here?",
-  "more_btn": "Ask on GitHub"
+  "more_btn": "Ask on GitHub",
+  "search": "Search the questions",
+  "none": "No question matches. Try other words, or ask on GitHub.",
+  "cat_all": "All",
+  "cat_app": "The app",
+  "cat_key": "Key and account",
+  "cat_guilds": "Guilds",
+  "cat_bot": "Discord bot",
+  "cat_other": "Other"
  },
  "privacy": {
   "title": "Privacy policy",
@@ -321,6 +332,25 @@
     "p",
     "Questions or requests: <a href='https://github.com/Yesanith/wc-frontend/issues'>open an issue on GitHub</a>. Changes to this policy are published on this page with a new date."
    ]
+  ],
+  "short_h": "In short",
+  "short": [
+   [
+    "No ads, no tracking",
+    "Nothing about what you do is sold or measured."
+   ],
+   [
+    "Your key stays yours",
+    "On your device, sent only to the Guild Wars 2 servers, unless you keep it, encrypted, in your account."
+   ],
+   [
+    "The account is optional",
+    "Guild events, guild information and the Discord bot need it. The rest of the app does not."
+   ],
+   [
+    "Delete it any time",
+    "One button, and your account is gone for good."
+   ]
   ]
  },
  "terms": {
@@ -425,5 +455,11 @@
     "Questions or problems: <a href='https://github.com/Yesanith/wc-frontend/issues'>open an issue on GitHub</a>. See also the <a href='privacy.html'>privacy policy</a> and the <a href='faq.html'>FAQ</a>."
    ]
   ]
+ },
+ "notfound": {
+  "eyebrow": "404",
+  "h": "This page is off the map",
+  "p": "The address may be mistyped, or the page has moved. The compass can take you back.",
+  "home": "Back to the front page"
  }
 }

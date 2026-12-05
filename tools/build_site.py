@@ -35,14 +35,20 @@ UI_KEYS = ["nav_home", "nav_faq", "nav_privacy", "nav_terms", "nav_delete", "nav
 INDEX_KEYS = ["tagline", "intro", "download", "browser_h", "browser_p", "open_button", "iphone", "limits", "fan", "eyebrow", "hero_h", "shot_alt", "events_eyebrow", "events_h", "events_p",
               "features_h", "features_p", "platforms_h", "android_h", "android_p", "discord_h", "discord_p", "discord_link",
               "privacy_h", "privacy_p", "privacy_link", "cta_h", "cta_p"]
-FAQ_KEYS = ["title", "lead", "more", "more_btn"]
+FAQ_KEYS = ["title", "lead", "more", "more_btn", "search", "none", "cat_all", "cat_app", "cat_key", "cat_guilds", "cat_bot", "cat_other"]
+# the part of the questions each belongs to, counting from the first: the filter above the list shows one part. the questions keep their order and their
+# own addresses (q1, q2 ...), which are told to a search engine and linked from the front page
+FAQ_PARTS = ["app", "app", "key", "key", "key", "key", "guilds", "guilds", "guilds", "bot", "bot", "bot", "app", "key", "other", "other"]
+FAQ_PART_ORDER = ["app", "key", "guilds", "bot", "other"]
+# the summary at the top of the privacy policy: a heading and this many cards
+SHORT_CARDS = 4
 # what the front page lists: the chips under the buttons, and a card of the features, each with a heading and a text
 CHIPS = 4
 FEATURES = 8
 FEATURE_ICONS = ["day", "user", "trend", "flask", "map", "trophy", "users", "search"]
 # the question of the FAQ that tells how to add the bot, which the front page leads to (counting from 1)
 BOT_QUESTION = 10
-DELETE_KEYS = ["title", "intro", "signin_p", "signin_btn", "signed_prefix", "signed_suffix", "sure", "delete_btn",
+DELETE_KEYS = ["title", "intro", "step1_h", "step2_h", "signin_note", "signin_p", "signin_btn", "signed_prefix", "signed_suffix", "sure", "delete_btn",
                "signout_btn", "done", "app_note", "deleting", "failed", "fallback_name"]
 
 
@@ -84,6 +90,12 @@ def validate(lang, content, english):
     for k in FAQ_KEYS:
         if not isinstance(content["faq"].get(k), str) or not content["faq"][k].strip():
             problems.append("faq.%s is empty" % k)
+    short = content["privacy"].get("short")
+    if not content["privacy"].get("short_h") or not isinstance(short, list) or len(short) != SHORT_CARDS or not all(
+            isinstance(c, list) and len(c) == 2 and all(isinstance(t, str) and t.strip() for t in c) for c in short):
+        problems.append("privacy.short should be %d pairs of a heading and a text, and privacy.short_h a heading" % SHORT_CARDS)
+    if len(FAQ_PARTS) != len(content["faq"]["items"]):
+        problems.append("faq has %d questions but FAQ_PARTS %d" % (len(content["faq"]["items"]), len(FAQ_PARTS)))
     for page in ("privacy", "terms"):
         given, want = content[page]["blocks"], english[page]["blocks"]
         if len(given) != len(want):
@@ -350,17 +362,59 @@ def render_index(lang, contents):
 
 def render_faq(lang, contents):
     c = contents[lang]["faq"]
-    items = "\n".join('  <details id="q%d"><summary>%s</summary><p>%s</p></details>' % (i, q, a)
+    items = "\n".join('  <details id="q%d" data-part="%s"><summary>%s</summary><p>%s</p></details>' % (i, FAQ_PARTS[i - 1], q, a)
                       for i, (q, a) in enumerate(c["items"], 1))
-    body = ('  <h1>%s</h1>\n  <p class="lead">%s</p>\n%s\n  <div class="more-help"><p>%s</p>'
-            '<a class="button ghost" href="%s">%s</a></div>') % (c["title"], c["lead"], items, c["more"], ISSUES, c["more_btn"])
+    counts = {part: FAQ_PARTS.count(part) for part in FAQ_PART_ORDER}
+    chips = '<button type="button" class="chip" data-part="all" aria-pressed="true">%s <span>%d</span></button>' % (c["cat_all"], len(FAQ_PARTS))
+    chips += "".join('<button type="button" class="chip" data-part="%s" aria-pressed="false">%s <span>%d</span></button>' % (
+        part, c["cat_" + part], counts[part]) for part in FAQ_PART_ORDER)
+    # the search and the filter work with a script and are hidden without one: the list is then whole, as it was
+    tools = ('  <div class="faq-tools" id="faq-tools" hidden>\n'
+             '    <label class="faq-search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">'
+             '<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>'
+             '<input type="search" id="faq-q" placeholder="%s" aria-label="%s" autocomplete="off"></label>\n'
+             '    <div class="chips-row" role="group" aria-label="%s">%s</div>\n  </div>') % (c["search"], c["search"], c["title"], chips)
+    script = """
+<script>
+(() => {
+  const tools = document.getElementById('faq-tools');
+  const box = document.getElementById('faq-q');
+  const none = document.getElementById('faq-none');
+  const items = [...document.querySelectorAll('#faq-list details')];
+  const chips = [...document.querySelectorAll('.faq-tools .chip')];
+  let part = 'all';
+  const apply = () => {
+    const q = box.value.trim().toLowerCase();
+    let shown = 0;
+    for (const d of items) {
+      const ok = (part === 'all' || d.dataset.part === part) && (!q || d.textContent.toLowerCase().includes(q));
+      d.hidden = !ok;
+      if (ok) shown++;
+    }
+    none.hidden = shown > 0;
+  };
+  tools.hidden = false;
+  box.addEventListener('input', apply);
+  for (const chip of chips) chip.addEventListener('click', () => {
+    part = chip.dataset.part;
+    for (const o of chips) o.setAttribute('aria-pressed', String(o === chip));
+    apply();
+  });
+  // a link to one question (faq.html#q10) opens it, whatever the filter
+  const open = () => { const d = document.querySelector(location.hash.length > 1 ? location.hash : '#none'); if (d && d.tagName === 'DETAILS') { d.hidden = false; d.open = true; } };
+  window.addEventListener('hashchange', open); open();
+})();
+</script>"""
+    body = ('  <h1>%s</h1>\n  <p class="lead">%s</p>\n%s\n  <div id="faq-list">\n%s\n  </div>\n  <p class="muted" id="faq-none" hidden>%s</p>\n'
+            '  <div class="more-help"><p>%s</p><a class="button ghost" href="%s">%s</a></div>') % (
+        c["title"], c["lead"], tools, items, c["none"], c["more"], ISSUES, c["more_btn"])
     questions = json_ld({
         "@context": "https://schema.org",
         "@type": "FAQPage",
         "mainEntity": [{"@type": "Question", "name": plain(q),
                         "acceptedAnswer": {"@type": "Answer", "text": plain(a)}} for q, a in c["items"]],
     })
-    return shell(lang, "faq", "%s · Wondrous Compass" % c["title"], body, contents, extra_head=questions, main_class="page")
+    return shell(lang, "faq", "%s · Wondrous Compass" % c["title"], body, contents, extra_head=questions, extra_end=script, main_class="page")
 
 
 def render_document(lang, page, contents, english):
@@ -370,21 +424,32 @@ def render_document(lang, page, contents, english):
     out = ["  <h1>%s</h1>" % c["title"], '  <p class="muted">%s</p>' % c["updated"]]
     if lang != "en":
         out.append('  <p class="muted">%s</p>' % contents[lang]["ui"]["note"])
-    # a long page begins with where its parts are
-    if len(headings) >= 3:
-        out.append('  <nav class="toc" aria-label="%s"><p>%s</p><ol>%s</ol></nav>' % (
-            plain(contents[lang]["ui"]["toc"]), contents[lang]["ui"]["toc"],
-            "".join('<li><a href="#s%d">%s</a></li>' % (n, t) for n, (_, t) in enumerate(headings, 1))))
+    # the privacy policy begins with the short of it, and the way to the deletion of an account
+    if page == "privacy":
+        cards = "".join('<div><h3>%s</h3><p>%s</p></div>' % (t, p) for t, p in c["short"])
+        out.append('  <section class="short" aria-labelledby="short-h"><p class="short-h" id="short-h">%s</p><div class="short-cards">%s</div>'
+                   '<p><a href="delete-account.html">%s →</a></p></section>' % (c["short_h"], cards, contents[lang]["ui"]["nav_delete"]))
+    body = []
     heading = 0
     for kind, value in given:
         if kind == "ul":
-            out.append("  <ul>\n" + "\n".join("    <li>%s</li>" % li for li in value) + "\n  </ul>")
+            body.append("  <ul>\n" + "\n".join("    <li>%s</li>" % li for li in value) + "\n  </ul>")
         elif kind == "h2":
             heading += 1
-            out.append('  <h2 id="s%d">%s</h2>' % (heading, value))
+            body.append('  <h2 id="s%d">%s</h2>' % (heading, value))
         else:
-            out.append("  <%s>%s</%s>" % (kind, value, kind))
-    return shell(lang, page, "%s · Wondrous Compass" % c["title"], "\n".join(out), contents, main_class="page")
+            body.append("  <%s>%s</%s>" % (kind, value, kind))
+    # a long page has where its parts are beside the text, which follows the reader on a wide screen
+    if len(headings) >= 3:
+        toc = '  <nav class="toc" aria-label="%s"><p>%s</p><ol>%s</ol></nav>' % (
+            plain(contents[lang]["ui"]["toc"]), contents[lang]["ui"]["toc"],
+            "".join('<li><a href="#s%d">%s</a></li>' % (n, t) for n, (_, t) in enumerate(headings, 1)))
+        out.append('  <div class="doc">\n%s\n  <div class="doc-body">\n%s\n  </div></div>' % (toc, "\n".join(body)))
+        main_class = "page wide"
+    else:
+        out.extend(body)
+        main_class = "page"
+    return shell(lang, page, "%s · Wondrous Compass" % c["title"], "\n".join(out), contents, main_class=main_class)
 
 
 def render_delete(lang, contents):
@@ -455,11 +520,14 @@ def render_delete(lang, contents):
   <p>%(intro)s</p>
 
   <div class="card" id="signed-out" hidden>
+    <h2><span class="step">1</span>%(step1_h)s</h2>
     <p>%(signin_p)s</p>
     <button class="discord" id="sign-in">%(signin_btn)s</button>
+    <p class="muted">%(signin_note)s</p>
   </div>
 
-  <div class="card" id="signed-in" hidden>
+  <div class="card danger-card" id="signed-in" hidden>
+    <h2><span class="step">2</span>%(step2_h)s</h2>
     <p>%(signed_prefix)s<strong id="who">…</strong>%(signed_suffix)s</p>
     <label><input type="checkbox" id="sure"> %(sure)s</label>
     <button class="danger" id="delete" disabled>%(delete_btn)s</button>
@@ -479,10 +547,16 @@ def render_delete(lang, contents):
 def render_404(contents):
     """the page that GitHub Pages shows for an address that is not here: in English, with the ways to go on. it is shown at any
     address, so its links are made from the base of the site, which is said in its head"""
-    ui = contents["en"]["ui"]
-    body = ('  <div class="lost"><h1>404</h1><p>Page not found.</p>'
-            '<div class="cta"><a class="button" href="index.html">%s</a><a class="button ghost" href="app/">%s</a></div></div>'
-            % ("Wondrous Compass", ui["nav_app"]))
+    ui, c = contents["en"]["ui"], contents["en"]["notfound"]
+    compass = ('<svg class="lost-compass" viewBox="0 0 120 120" width="120" height="120" role="img" aria-label="A compass whose needle spins">'
+               '<circle cx="60" cy="60" r="52" fill="none" stroke="currentColor" stroke-opacity=".35" stroke-width="2"/>'
+               '<circle cx="60" cy="60" r="40" fill="none" stroke="currentColor" stroke-opacity=".25" stroke-width="1.5" stroke-dasharray="3 7"/>'
+               '<path d="M60 22 70 60 60 98 50 60z" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round" transform="rotate(38 60 60)"/>'
+               '<circle cx="60" cy="60" r="5" fill="currentColor"/></svg>')
+    body = ('  <div class="lost">%s<p class="lost-code">%s</p><h1>%s</h1><p>%s</p>'
+            '<div class="cta"><a class="button" href="index.html">%s</a><a class="button ghost" href="app/">%s</a></div>'
+            '<p class="lost-links"><a href="faq.html">%s</a> · <a href="privacy.html">%s</a> · <a href="%s">%s</a></p></div>'
+            % (compass, c["eyebrow"], c["h"], c["p"], c["home"], ui["nav_app"], ui["nav_faq"], ui["nav_privacy"], ISSUES, ui["nav_contact"]))
     return shell("en", "404", "Page not found · Wondrous Compass", body, contents, indexable=False)
 
 

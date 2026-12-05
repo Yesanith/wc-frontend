@@ -106,7 +106,10 @@
   "app_note": "Hesabını uygulamada da silebilirsin: Ayarlar, sonra Hesabı sil.",
   "deleting": "Siliniyor…",
   "failed": "Bu işe yaramadı, lütfen tekrar dene ya da GitHub'da bir konu aç.",
-  "fallback_name": "hesabın"
+  "fallback_name": "hesabın",
+  "step1_h": "Sen olduğunu doğrulamak için giriş yap",
+  "step2_h": "Hesabı sil",
+  "signin_note": "Yalnızca hangi hesabın silineceğini bilmek için kullanılır. Discord'a hiçbir şey gönderilmez."
  },
  "faq": {
   "title": "Sık sorulan sorular",
@@ -178,7 +181,15 @@
   ],
   "lead": "En sık duyduğumuz sorulara kısa yanıtlar.",
   "more": "Sorun burada yok mu?",
-  "more_btn": "GitHub'da sor"
+  "more_btn": "GitHub'da sor",
+  "search": "Soruları ara",
+  "none": "Eşleşen soru yok. Başka sözcükler dene ya da GitHub'da sor.",
+  "cat_all": "Tümü",
+  "cat_app": "Uygulama",
+  "cat_key": "Anahtar ve hesap",
+  "cat_guilds": "Loncalar",
+  "cat_bot": "Discord botu",
+  "cat_other": "Diğer"
  },
  "privacy": {
   "title": "Gizlilik politikası",
@@ -255,6 +266,25 @@
    "Wondrous Compass 13 yaşından küçük çocuklara yönelik değildir.",
    "İletişim",
    "<a href='https://github.com/Yesanith/wc-frontend/issues'>GitHub'da bir konu aç</a>. Bu politikadaki değişiklikler yeni bir tarihle bu sayfada yayınlanır."
+  ],
+  "short_h": "Kısaca",
+  "short": [
+   [
+    "Reklam yok, izleme yok",
+    "Yaptığın hiçbir şey satılmaz ya da ölçülmez."
+   ],
+   [
+    "Anahtarın sende kalır",
+    "Cihazında durur, yalnızca Guild Wars 2 sunucularına gider; hesabında şifreli saklamayı seçmedikçe."
+   ],
+   [
+    "Hesap isteğe bağlı",
+    "Lonca etkinlikleri, lonca bilgileri ve Discord botu için gerekir. Uygulamanın geri kalanı için gerekmez."
+   ],
+   [
+    "İstediğin an sil",
+    "Tek bir düğme ve hesabın kalıcı olarak silinir."
+   ]
   ]
  },
  "terms": {

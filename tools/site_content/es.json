@@ -106,7 +106,10 @@
   "app_note": "También puedes eliminar tu cuenta en la app: Ajustes y después Eliminar cuenta.",
   "deleting": "Eliminando…",
   "failed": "No ha funcionado, inténtalo de nuevo o abre una incidencia en GitHub.",
-  "fallback_name": "tu cuenta"
+  "fallback_name": "tu cuenta",
+  "step1_h": "Inicia sesión para confirmar que eres tú",
+  "step2_h": "Eliminar la cuenta",
+  "signin_note": "Solo se usa para saber qué cuenta eliminar. No se publica nada en Discord."
  },
  "faq": {
   "title": "Preguntas frecuentes",
@@ -178,7 +181,15 @@
   ],
   "lead": "Respuestas breves a las preguntas que más nos hacen.",
   "more": "¿Tu pregunta no está aquí?",
-  "more_btn": "Preguntar en GitHub"
+  "more_btn": "Preguntar en GitHub",
+  "search": "Buscar en las preguntas",
+  "none": "Ninguna pregunta coincide. Prueba otras palabras o pregunta en GitHub.",
+  "cat_all": "Todas",
+  "cat_app": "La app",
+  "cat_key": "Clave y cuenta",
+  "cat_guilds": "Gremios",
+  "cat_bot": "Bot de Discord",
+  "cat_other": "Otras"
  },
  "privacy": {
   "title": "Política de privacidad",
@@ -255,6 +266,25 @@
    "Wondrous Compass no está dirigido a menores de 13 años.",
    "Contacto",
    "Preguntas o solicitudes: <a href='https://github.com/Yesanith/wc-frontend/issues'>abre una incidencia en GitHub</a>. Los cambios en esta política se publican en esta página con una nueva fecha."
+  ],
+  "short_h": "En breve",
+  "short": [
+   [
+    "Sin anuncios, sin seguimiento",
+    "Nada de lo que haces se vende ni se mide."
+   ],
+   [
+    "Tu clave sigue siendo tuya",
+    "En tu dispositivo, enviada solo a los servidores de Guild Wars 2, salvo que la guardes, cifrada, en tu cuenta."
+   ],
+   [
+    "La cuenta es opcional",
+    "Los eventos de gremio, la información del gremio y el bot de Discord la necesitan. El resto de la app, no."
+   ],
+   [
+    "Elimínala cuando quieras",
+    "Un botón y tu cuenta desaparece para siempre."
+   ]
   ]
  },
  "terms": {
