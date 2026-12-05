@@ -262,6 +262,9 @@ details p { margin: 0 0 16px; }
 
 /* ---------------------------------------------------------------- small screens */
 @media (max-width: 900px) {
+  .faq-tools .chips-row { flex-wrap: nowrap; overflow-x: auto; margin: 0 -20px; padding: 2px 20px 6px; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+  .faq-tools .chips-row::-webkit-scrollbar { display: none; }
+  .chip { flex-shrink: 0; white-space: nowrap; }
   .hero-in.split { display: block; text-align: center; }
   .hero-in.split .cta, .hero-in.split .chips { justify-content: center; }
   .hero-in.split .lead { margin: 0 auto 28px; }
